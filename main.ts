@@ -37,6 +37,9 @@ if (ENTRY.length < 1 || ENTRY.length > 200 || ENTRY.trim().length === 0) {
   throw new Error(`entry length ${ENTRY.length} chars is outside 1-200`);
 }
 // The brief demands exactly one sentence.
+// The split counts non-empty segments between sentence-ending marks, so
+// any extra period — an abbreviation, a decimal, an ellipsis — fails loudly
+// instead of shipping an entry that breaks the one-sentence rule.
 const sentences = ENTRY.split(/[.!?]+/).filter((s) => s.trim().length > 0);
 if (sentences.length !== 1) {
   throw new Error(
